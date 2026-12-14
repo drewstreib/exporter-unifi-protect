@@ -129,6 +129,10 @@ linters:
         # (server→client) attributes; this is an OUTBOUND request cookie, where
         # net/http serialises name=value only and drops them. False positive.
         - G124
+        # G125: AST-only match on any url.JoinPath with unescaped elements (golangci-lint
+        # v2.16.0). Every element here is a constant (sensorsAPIPath, route names) or
+        # operator config (--web.route-prefix / external URL) -- no request-derived input.
+        - G125
     govet:
       disable:
         - fieldalignment
