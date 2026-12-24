@@ -45,14 +45,11 @@ Lint uses a strict golangci-lint **v2** ruleset. Two gosec rules are intentional
 (`.github/workflows/golangci.yml`, golangci-lint v2) and, on `v*` tags, a goreleaser
 release (`.github/workflows/goreleaser.yml`) that cross-compiles linux/darwin × amd64/arm64 and
 pushes `ghcr.io/drewstreib/exporter-unifi-protect:{<tag>,latest}` — a **multi-arch (linux/amd64 +
-linux/arm64) OCI index** over the scratch image; no signing. (This previously claimed single-arch
-linux/amd64, which was wrong: the published index carries both, and the consuming cluster runs it
-on arm64.)
+linux/arm64) OCI index** over the scratch image; no signing. The consuming cluster runs it on arm64.
 
-⚠ **Neither workflow hardcodes a Go version any more — both use `go-version-file: go.mod`** (changed
-2026-09-04). A literal there is a silent trap: it leaves CI building on an old toolchain however far
-`go.mod` moves, which is how this repo shipped a go1.23.12 binary carrying 43 stdlib CVEs. Bump the
-`go` directive and CI follows.
+⚠ **Both workflows use `go-version-file: go.mod`; never hardcode a Go version there** — a literal
+leaves CI building on an old toolchain (and its stdlib CVEs) however far `go.mod` moves. Bump the `go`
+directive and CI follows.
 
 > The repo still carries `.tk/` taskfiles and aqua/go-task scaffolding, but the key configs
 > (`.golangci.yaml`, the two workflows, `.goreleaser.yaml`) have been **hand-edited and have diverged**
